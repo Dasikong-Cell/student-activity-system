@@ -1,0 +1,84 @@
+# ==================== 后端 ====================
+# Java 编译
+target/
+*.class
+*.jar
+*.war
+
+# IDEA / Eclipse
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+.factorypath
+
+# Maven / Gradle
+.mvn/
+.gradle/
+build/
+!backend/mvnw
+!backend/mvnw.cmd
+
+# 日志
+*.log
+logs/
+
+# 数据库
+*.db
+*.sqlite
+
+# ==================== 前端 ====================
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建输出
+dist/
+dist-ssr/
+*.local
+
+# 环境变量
+.env.local
+.env.*.local
+
+# 编辑器
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==================== 通用 ====================
+# 系统文件
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# 临时文件
+*.tmp
+*.bak
+*.swp
+*~
+
+# 密钥 / 密码
+*.pem
+*.key
+*.p12
+*.jks
+
+# Node 模块缓存
+frontend/node_modules/
+
+# Spring Boot 运行时
+backend/target/

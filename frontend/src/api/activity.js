@@ -1,0 +1,11 @@
+import request from './request'
+export const getList = (params) => request.get('/activities', { params })
+export const getDetail = (id) => request.get(`/activities/${id}`)
+export const create = (data) => request.post('/activities', data)
+export const update = (id, data) => request.put(`/activities/${id}`, data)
+export const remove = (id) => request.delete(`/activities/${id}`)
+export const register = (id) => request.post(`/activities/${id}/register`)
+export const cancelRegister = (id) => request.post(`/activities/${id}/cancel`)
+export const generateQr = (id) => request.post(`/activities/${id}/qr`)
+export const offline = (id) => request.post(`/activities/${id}/offline`)
+export const publish = (id) => request.post(`/activities/${id}/publish`)
