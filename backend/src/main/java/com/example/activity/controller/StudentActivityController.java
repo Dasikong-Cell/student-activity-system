@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.activity.common.R;
 import com.example.activity.dto.ActivityQueryDTO;
 import com.example.activity.entity.Activity;
-import com.example.activity.service.ActivityService;
+import com.example.activity.service.StudentActivityService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/activities")
 @RequiredArgsConstructor
-public class ActivityController {
+public class StudentActivityController {
 
-    private final ActivityService activityService;
+    private final StudentActivityService activityService;
 
     @GetMapping
     public R<Page<Activity>> list(ActivityQueryDTO query) {

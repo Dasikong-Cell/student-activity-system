@@ -3,16 +3,16 @@ package com.example.activity.controller;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.activity.common.R;
 import com.example.activity.entity.Notification;
-import com.example.activity.service.NotificationService;
+import com.example.activity.service.StudentNotificationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/notifications")
 @RequiredArgsConstructor
-public class NotificationController {
+public class StudentNotificationController {
 
-    private final NotificationService notificationService;
+    private final StudentNotificationService notificationService;
 
     @GetMapping
     public R<Page<Notification>> list(

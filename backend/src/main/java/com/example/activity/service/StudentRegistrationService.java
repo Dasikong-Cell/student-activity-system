@@ -7,7 +7,7 @@ import com.example.activity.entity.Registration;
 
 import jakarta.servlet.http.HttpServletResponse;
 
-public interface RegistrationService extends IService<Registration> {
+public interface StudentRegistrationService extends IService<Registration> {
 
     R<Page<Registration>> list(Integer page, Integer size);
 

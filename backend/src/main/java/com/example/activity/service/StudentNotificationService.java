@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.example.activity.common.R;
 import com.example.activity.entity.Notification;
 
-public interface NotificationService extends IService<Notification> {
+public interface StudentNotificationService extends IService<Notification> {
 
     R<Page<Notification>> list(Integer page, Integer size);
 

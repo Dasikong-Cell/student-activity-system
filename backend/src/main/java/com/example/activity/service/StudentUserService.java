@@ -6,7 +6,7 @@ import com.example.activity.entity.User;
 
 import java.util.Map;
 
-public interface UserService extends IService<User> {
+public interface StudentUserService extends IService<User> {
 
     R<Map<String, Object>> login(String username, String password);
 

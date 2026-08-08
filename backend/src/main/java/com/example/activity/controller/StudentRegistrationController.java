@@ -8,7 +8,7 @@ import com.example.activity.entity.Registration;
 import com.example.activity.entity.User;
 import com.example.activity.mapper.ActivityMapper;
 import com.example.activity.mapper.UserMapper;
-import com.example.activity.service.RegistrationService;
+import com.example.activity.service.StudentRegistrationService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -21,9 +21,9 @@ import java.util.*;
 @RestController
 @RequestMapping("/api/registrations")
 @RequiredArgsConstructor
-public class RegistrationController {
+public class StudentRegistrationController {
 
-    private final RegistrationService registrationService;
+    private final StudentRegistrationService registrationService;
     private final ActivityMapper activityMapper;
     private final UserMapper userMapper;
 

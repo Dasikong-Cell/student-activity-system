@@ -14,7 +14,7 @@ import com.example.activity.mapper.ActivityMapper;
 import com.example.activity.mapper.NotificationMapper;
 import com.example.activity.mapper.RegistrationMapper;
 import com.example.activity.mapper.UserMapper;
-import com.example.activity.service.RegistrationService;
+import com.example.activity.service.StudentRegistrationService;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,7 +27,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class RegistrationServiceImpl extends ServiceImpl<RegistrationMapper, Registration> implements RegistrationService {
+public class StudentRegistrationServiceImpl extends ServiceImpl<RegistrationMapper, Registration> implements StudentRegistrationService {
 
     private final UserMapper userMapper;
     private final ActivityMapper activityMapper;

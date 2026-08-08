@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.example.activity.common.R;
 import com.example.activity.entity.User;
 import com.example.activity.mapper.UserMapper;
-import com.example.activity.service.UserService;
+import com.example.activity.service.StudentUserService;
 import com.example.activity.util.JwtUtil;
 import com.example.activity.util.PasswordUtil;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +15,7 @@ import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
-public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
+public class StudentUserServiceImpl extends ServiceImpl<UserMapper, User> implements StudentUserService {
 
     private final JwtUtil jwtUtil;
 

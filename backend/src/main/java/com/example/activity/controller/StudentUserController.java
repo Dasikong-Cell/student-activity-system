@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.activity.common.R;
 import com.example.activity.entity.User;
-import com.example.activity.service.UserService;
+import com.example.activity.service.StudentUserService;
 import com.example.activity.util.PasswordUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -16,9 +16,9 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
-public class UserController {
+public class StudentUserController {
 
-    private final UserService userService;
+    private final StudentUserService userService;
 
     @GetMapping("/me")
     public R<Map<String, Object>> me(HttpServletRequest request) {

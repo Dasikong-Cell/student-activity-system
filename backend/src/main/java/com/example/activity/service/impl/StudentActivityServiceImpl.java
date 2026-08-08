@@ -13,7 +13,7 @@ import com.example.activity.entity.Registration;
 import com.example.activity.mapper.ActivityMapper;
 import com.example.activity.mapper.NotificationMapper;
 import com.example.activity.mapper.RegistrationMapper;
-import com.example.activity.service.ActivityService;
+import com.example.activity.service.StudentActivityService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,7 +22,7 @@ import java.time.LocalDateTime;
 
 @Service
 @RequiredArgsConstructor
-public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> implements ActivityService {
+public class StudentActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> implements StudentActivityService {
 
     private final RegistrationMapper registrationMapper;
     private final NotificationMapper notificationMapper;

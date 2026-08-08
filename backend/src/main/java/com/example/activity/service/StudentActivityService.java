@@ -6,7 +6,7 @@ import com.example.activity.common.R;
 import com.example.activity.dto.ActivityQueryDTO;
 import com.example.activity.entity.Activity;
 
-public interface ActivityService extends IService<Activity> {
+public interface StudentActivityService extends IService<Activity> {
 
     R<Page<Activity>> list(ActivityQueryDTO query);
 
