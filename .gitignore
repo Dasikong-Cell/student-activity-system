@@ -82,3 +82,6 @@ frontend/node_modules/
 
 # Spring Boot 运行时
 backend/target/
+
+# 离线推送导出目录（由 export_commit.sh 生成，勿纳入版本控制）
+_push2/

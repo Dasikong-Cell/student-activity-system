@@ -308,3 +308,17 @@ if (distance > activity.getCheckinRadius()) {
 ## 许可证
 
 [MIT License](./LICENSE) © 2025 杨欣宇
+
+## 安全与部署
+
+本仓库已落实以下生产就绪与安全加固（secret 已外置到环境变量，见 `.env.example`）：
+
+- **密钥外置**：`DB_PASSWORD`、`JWT_SECRET` 等均通过环境变量注入，禁止在代码中硬编码。生产环境务必覆盖 `JWT_SECRET`。
+- **Actuator 健康端点**：已引入 `spring-boot-starter-actuator`，仅暴露 `health`、`info`；`health` 的详细信息 `show-details: when_authorized`（携带有效凭证才展示）。
+- **认证加固**：`JwtInterceptor` 默认要求登录，仅白名单内的公开 GET 端点（活动列表 `/api/activities`、活动详情 `/api/activities/{id}`）允许匿名访问；其余 `/api/**` 缺少有效 token 时返回 `401`。需要公开更多只读端点时，请显式扩展白名单并评估风险。
+- **CORS 必须配置**：生产环境请设置环境变量 `CORS_ALLOWED_ORIGINS`（逗号分隔的允许来源），不要使用通配符配合凭证。`backend/src/main/resources/application.yml` 中默认仅放开本地前端来源。
+- **不回显内部异常**：全局异常处理器对未捕获异常统一返回 `服务器内部错误`，完整堆栈仅记录在服务端日志，不向客户端泄露。
+- **结构化日志**：`backend/src/main/resources/logback-spring.xml` 输出控制台 + 滚动文件，应用包 `INFO`、MyBatis/SQL 日志降为 `WARN`（已关闭 `StdOutImpl`，避免完整 SQL 与参数打印到 stdout）。
+- **CI**：`.github/workflows/ci.yml` 使用 JDK 21 + `mvn -B test` 进行构建与测试。
+- **输入校验**：如后续为登录/注册等接口补上带 `jakarta.validation` 约束的 DTO，请在 `@RequestBody` 上加 `@Valid`。
+
